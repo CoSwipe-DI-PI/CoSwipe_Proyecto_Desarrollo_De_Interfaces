@@ -7,6 +7,20 @@ import java.io.Serializable;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+/**
+ * PLACEHOLDER-----
+ * Componente visual que contiene dos {@link javax.swing.JButton}
+ * ("Me gusta" y "No me gusta") usado en {@code MatchScreen}
+ * para votar el contenido mostrado.
+ * <p>
+ * Notifica la elección mediante eventos para que el
+ * controlador (MVC) registre el voto en la sala.
+ *
+ * @author Sergio García de Baya
+ * @version 1.0
+ * @since 1.0
+ * @see JButton,JPanel,Serializable
+ */
 public class BotonLikeDislike extends JPanel implements Serializable {
     public static final String PROP_VOTO = "voto";
     private PropertyChangeSupport support;
@@ -21,6 +35,20 @@ public class BotonLikeDislike extends JPanel implements Serializable {
         inicializarInterfaz();
     }
 
+    /**
+    * PLACEHOLDER-----
+    * Componente visual que contiene dos {@link javax.swing.JButton}
+    * ("Me gusta" y "No me gusta") usado en {@code MatchScreen}
+    * para votar el contenido mostrado.
+    * <p>
+    * Notifica la elección mediante eventos para que el
+    * controlador (MVC) registre el voto en la sala.
+    *
+    * @author Sergio García de Baya
+    * @version 1.0
+    * @since 1.0
+    * @see JButton,JPanel,Serializable
+    */
     private void inicializarInterfaz() {
         setLayout(new GridLayout(1, 2, 10, 0));
         

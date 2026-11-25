@@ -13,6 +13,20 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 
+/**
+ * PLACEHOLDER-----
+ * Componente visual que contiene dos {@link javax.swing.JButton}
+ * ("Me gusta" y "No me gusta") usado en {@code MatchScreen}
+ * para votar el contenido mostrado.
+ * <p>
+ * Notifica la elección mediante eventos para que el
+ * controlador (MVC) registre el voto en la sala.
+ *
+ * @author Sergio García de Baya
+ * @version 1.0
+ * @since 1.0
+ * @see JString,JTextField,JPanel,Serializable
+ */
 public class CampoPin extends JPanel implements Serializable {
     public static final String PROP_PIN_COMPLETO = "pinCompleto";
     private PropertyChangeSupport support;

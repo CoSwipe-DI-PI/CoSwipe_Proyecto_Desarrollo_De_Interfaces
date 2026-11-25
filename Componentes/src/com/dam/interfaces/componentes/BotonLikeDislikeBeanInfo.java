@@ -5,6 +5,19 @@ import java.beans.IntrospectionException;
 import java.beans.PropertyDescriptor;
 import java.beans.SimpleBeanInfo;
 
+
+/**
+ * Información de diseño (JavaBeans) del componente {@code BotonLikeDislike}.
+ *
+ * <p>Indica al editor visual de NetBeans qué propiedades, eventos y
+ * icono muestra el componente en la paleta y en la ventana de
+ * propiedades. Esta clase se genera con el editor de BeanInfo del IDE y
+ * no debe modificarse manualmente.</p>
+ *
+ * @author Sergio García de Baya
+ * @version 1.0
+ * @see java.beans.SimpleBeanInfo
+ */
 public class BotonLikeDislikeBeanInfo extends SimpleBeanInfo {
     @Override
     public BeanDescriptor getBeanDescriptor() {
