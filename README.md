@@ -1,51 +1,46 @@
-# CoSwipe
-
-**CoSwipe** es una aplicación móvil multiplataforma diseñada para eliminar de raíz la parálisis de elección al decidir qué película ver, qué serie empezar o a qué videojuego jugar en grupo. 
-
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Java Swing](https://img.shields.io/badge/GUI-Java_Swing-007396?style=for-the-badge&logo=java&logoColor=white)
-
-A través de un sistema de votación en tiempo real intuitivo y basado en gestos (*swiping*), **CoSwipe** permite a parejas, compañeros de piso y comunidades de Discord alcanzar un consenso unánime en cuestión de segundos. Su gran valor diferencial radica en un acceso 100% libre de fricción: sin registros obligatorios, sin contraseñas y mediante un código PIN o QR de acceso instantáneo.
-
----
-
-## 👥 Equipo de Desarrollo
-
-* Sergio
-* Raúl
-* Lucía
-* Felipe
-
----
-
-## 📑 Estructura y Contenidos del Proyecto
-
-El desarrollo del proyecto abarca los siguientes bloques documentales y técnicos:
-
-1. **Identificación del público objetivo**
-2. **Objetivos principales de la interfaz**
-3. **Benchmarking**
-4. **Product Backlog**
-5. **Sprint Backlog**
-6. **Descripción del alcance técnico:**
-   * Patrón de arquitectura de la aplicación gráfica (MVVM)
-   * Descripción de las librerías de componentes nativas y multiplataforma, y sus características
-   * Componentes: características y campo de aplicación
-   * Asociación de acciones a eventos y edición del código generado
-   * Descripción de las clases, propiedades y métodos
-
----
-
-## 🚀 Entregables del Proyecto
-
-| Entregable | Enlace / Ubicación |
-| :--- | :--- |
-|**Prototipo de la Interfaz de la Aplicacion(Escritorio)**| https://www.figma.com/make/QvWq8hQ88w22pWEtOctj04/CoSwipe-Web-App-Design?code-node-id=0-6&p=f&t=Xlcepr3IXiV5sMh3-0&fullscreen=1
-| **Prototipo de la Interfaz de la Aplicación(Movil)** | https://www.figma.com/make/vzu00p9ClIvzZ4zfpfeS6z/CoSwipe-Mobile-UI-Prototype?fullscreen=1&t=zROYFILGHcoK0lLm-1&code-node-id=0-6 |
-| **Presentación del Sprint Review** | https://www.canva.com/design/DAHZTP2wSag/TWnkcginUpqXKVxPZQrLCA/edit |
-
----
-
-## 💡 Conclusión
-
-**CoSwipe** transforma una de las discusiones cotidianas más comunes —*«¿qué hacemos hoy?»*— en una experiencia interactiva, ágil y divertida. Al unificar cine, series y videojuegos bajo una interfaz oscura de alto contraste y un flujo sin registros, el proyecto no solo resuelve la parálisis de decisión, sino que maximiza el tiempo de ocio de los usuarios desde el primer segundo.
+<pre>
+CoSwipe/
+├── build.xml
+├── manifest.mf
+├── nbproject/
+├── Componentes/
+│   └── Componentes.jar
+├── lib/                          (jars de JasperReports)
+└── src/
+    ├── app/
+    │   └── <b>Main.java</b>              ← M
+    ├── modelo/                   
+    │   ├── <b>Sala.java</b>             POJO
+    │   ├── <b>Participante.java</b>     POJO
+    │   ├── <b>Contenido.java</b>        POJO
+    │   ├── <b>Voto.java</b>             POJO
+    │   ├── <b>Usuario.java</b>          POJO
+    │   ├── <b>ModeloApp.java</b>
+    │   ├── <b>GestorUsuarios.java</b>
+    │   ├── <b>PeliculaAPI.java</b>
+    │   └── <b>VideojuegosAPI.java</b>
+    ├── dao/
+    │   ├── <b>SalaDAO.java</b>
+    │   ├── <b>ParticipanteDAO.java</b>
+    │   ├── <b>ContenidoDAO.java</b>
+    │   ├── <b>VotoDAO.java</b>
+    │   └── <b>UsuarioDAO.java</b>
+    ├── servicio/
+    │   └── <b>GestorInformes.java</b>
+    ├── Vista/                    ← V
+    │   ├── <b>VentanaRegistro.java</b>
+    │   ├── <b>PantallaInicial.java + .form</b>
+    │   ├── <b>PantallaCarga.java + .form</b>
+    │   ├── <b>crearSalaPeliSerie.java + .form</b>
+    │   ├── <b>crearSalaVideojuego.java + .form</b>
+    │   ├── <b>MatchScreen.java+ .form</b>
+    │   └── <b>CoSwipeMatchUI.java + .form</b>
+    ├── control/                  ← C
+    │   └── <b>ControlApp.java</b>
+    ├── informes/
+    │   └── votos.jrxml
+    └── Imagenes/
+        └── Logo.png
+</pre>
