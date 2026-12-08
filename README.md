@@ -40,7 +40,6 @@ CoSwipe/
     ├── control/                  ← C
     │   └── <b>ControlApp.java</b>
     ├── informes/
-    │   └── votos.jrxml
-    └── Imagenes/
-        └── Logo.png
+        └── votos.jrxml
+    
 </pre>
