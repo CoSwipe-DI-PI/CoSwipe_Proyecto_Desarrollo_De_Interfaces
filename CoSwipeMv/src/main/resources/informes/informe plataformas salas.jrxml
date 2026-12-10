@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HU-5 — Plataformas más elegidas al crear salas -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="informe_plataformas_salas" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="0d5a6e50-5fbc-4a7e-9e99-4e5b6f7a8b05">
+
+    <!-- ===== Estilos ===== -->
+    <style name="estilo_base" isDefault="true" fontName="SansSerif" fontSize="10"/>
+    <style name="estilo_cabecera" mode="Opaque" backcolor="#2E3A59" forecolor="#FFFFFF" fontSize="10" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="estilo_fila" mode="Opaque" backcolor="#FFFFFF" vTextAlign="Middle">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+            <style mode="Opaque" backcolor="#F2F4F8"/>
+        </conditionalStyle>
+    </style>
+
+    <!-- ===== Parámetros ===== -->
+    <parameter name="fecha_inicio" class="java.util.Date"/>
+    <parameter name="fecha_fin" class="java.util.Date"/>
+    <!-- "Películas" | "Series" | "Videojuegos" | "Todos" -->
+    <parameter name="tipo_contenido" class="java.lang.String">
+        <defaultValueExpression><![CDATA["Todos"]]></defaultValueExpression>
+    </parameter>
+    <!-- Total de salas creadas en el periodo (cada sala una vez). Si no se pasa, se usa la suma por plataformas -->
+    <parameter name="total_salas_periodo" class="java.lang.Integer"/>
+    <!-- true si fecha_inicio es posterior a fecha_fin -->
+    <parameter name="rango_invalido" class="java.lang.Boolean" isForPrompting="false">
+        <defaultValueExpression><![CDATA[$P{fecha_inicio} != null && $P{fecha_fin} != null && $P{fecha_inicio}.after($P{fecha_fin})]]></defaultValueExpression>
+    </parameter>
+
+    <!-- ===== Campos (uno por plataforma, ya agrupados) ===== -->
+    <field name="plataforma" class="java.lang.String"/>
+    <field name="numero_salas" class="java.lang.Integer"/>
+
+    <sortField name="numero_salas" order="Descending"/>
+
+    <!-- ===== Variables ===== -->
+    <variable name="total_plataformas" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{plataforma}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+    <variable name="suma_salas" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{numero_salas}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <!-- ===== Título ===== -->
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30" forecolor="#2E3A59" uuid="a5000000-0000-0000-0000-000000000001"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[Plataformas más elegidas al crear salas]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="32" width="360" height="20" uuid="a5000000-0000-0000-0000-000000000002"/>
+                <textElement><font size="11"/></textElement>
+                <textFieldExpression><![CDATA["Periodo: "
+    + ($P{fecha_inicio} == null ? "—" : new java.text.SimpleDateFormat("dd/MM/yyyy", new java.util.Locale("es", "ES")).format($P{fecha_inicio}))
+    + " al "
+    + ($P{fecha_fin} == null ? "—" : new java.text.SimpleDateFormat("dd/MM/yyyy", new java.util.Locale("es", "ES")).format($P{fecha_fin}))
+    + " · Tipo: " + $P{tipo_contenido}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="360" y="32" width="195" height="20" forecolor="#666666" uuid="a5000000-0000-0000-0000-000000000003"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy 'a las' HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="60" width="555" height="1" forecolor="#2E3A59" uuid="a5000000-0000-0000-0000-000000000004"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== Cabecera de columnas (solo si hay datos) ===== -->
+    <columnHeader>
+        <band height="24">
+            <printWhenExpression><![CDATA[$V{total_plataformas} > 0 && !$P{rango_invalido}]]></printWhenExpression>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="0" y="0" width="80" height="24" uuid="b5000000-0000-0000-0000-000000000001"/>
+                <text><![CDATA[Posición]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="80" y="0" width="335" height="24" uuid="b5000000-0000-0000-0000-000000000002"/>
+                <text><![CDATA[Plataforma]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="415" y="0" width="140" height="24" uuid="b5000000-0000-0000-0000-000000000003"/>
+                <text><![CDATA[Número de salas]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== Detalle: una plataforma por fila, de mayor a menor ===== -->
+    <detail>
+        <band height="22">
+            <printWhenExpression><![CDATA[!$P{rango_invalido}]]></printWhenExpression>
+            <textField>
+                <reportElement style="estilo_fila" x="0" y="0" width="80" height="22" uuid="c5000000-0000-0000-0000-000000000001"/>
+                <box><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[String.valueOf($V{REPORT_COUNT})]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="80" y="0" width="335" height="22" uuid="c5000000-0000-0000-0000-000000000002"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textFieldExpression><![CDATA[$F{plataforma}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="415" y="0" width="140" height="22" uuid="c5000000-0000-0000-0000-000000000003"/>
+                <box rightPadding="10"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[String.format(new java.util.Locale("es", "ES"), "%,d", $F{numero_salas})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== Pie de página ===== -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="355" y="0" width="160" height="20" forecolor="#888888" uuid="d5000000-0000-0000-0000-000000000001"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="515" y="0" width="40" height="20" forecolor="#888888" uuid="d5000000-0000-0000-0000-000000000002"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- ===== Resumen: total, avisos y gráfico de barras ===== -->
+    <summary>
+        <band height="330">
+            <!-- Total de salas del periodo -->
+            <textField>
+                <reportElement x="0" y="14" width="555" height="20" uuid="e5000000-0000-0000-0000-000000000001">
+                    <printWhenExpression><![CDATA[$V{total_plataformas} > 0 && !$P{rango_invalido}]]></printWhenExpression>
+                </reportElement>
+                <textElement><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total de salas del periodo: "
+    + String.format(new java.util.Locale("es", "ES"), "%,d",
+        $P{total_salas_periodo} != null ? $P{total_salas_periodo} : $V{suma_salas})]]></textFieldExpression>
+            </textField>
+
+            <!-- Sin salas en el periodo -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="14" width="555" height="30" forecolor="#8A5A00" backcolor="#FFF4D6" uuid="e5000000-0000-0000-0000-000000000002">
+                    <printWhenExpression><![CDATA[$V{total_plataformas} == 0 && !$P{rango_invalido}]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="8"><pen lineWidth="0.75" lineColor="#E0B04A"/></box>
+                <textElement verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[No se crearon salas en este periodo]]></text>
+            </staticText>
+
+            <!-- Escenario 2: fecha desde posterior a fecha hasta -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="14" width="555" height="30" forecolor="#8B1E1E" backcolor="#FDE2E2" uuid="e5000000-0000-0000-0000-000000000005">
+                    <printWhenExpression><![CDATA[$P{rango_invalido}]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="8"><pen lineWidth="0.75" lineColor="#D9534F"/></box>
+                <textElement verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[Revisa el rango de fechas]]></text>
+            </staticText>
+
+            <!-- Gráfico de barras: una barra por plataforma, cada una de un color (no se pinta si no hay datos) -->
+            <barChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="0" y="44" width="555" height="280" uuid="e5000000-0000-0000-0000-000000000003">
+                        <printWhenExpression><![CDATA[$V{total_plataformas} > 0 && !$P{rango_invalido}]]></printWhenExpression>
+                    </reportElement>
+                    <chartTitle color="#2E3A59">
+                        <font size="12" isBold="true"/>
+                        <titleExpression><![CDATA["Salas creadas por plataforma"]]></titleExpression>
+                    </chartTitle>
+                    <chartSubtitle/>
+                    <chartLegend position="Right"/>
+                </chart>
+                <categoryDataset>
+                    <dataset resetType="Report"/>
+                    <categorySeries>
+                        <!-- Cada plataforma es su propia serie para que cada barra tenga un color distinto -->
+                        <seriesExpression><![CDATA[$F{plataforma}]]></seriesExpression>
+                        <categoryExpression><![CDATA["Plataformas"]]></categoryExpression>
+                        <valueExpression><![CDATA[$F{numero_salas}]]></valueExpression>
+                        <labelExpression><![CDATA[String.valueOf($F{numero_salas})]]></labelExpression>
+                    </categorySeries>
+                </categoryDataset>
+                <barPlot isShowLabels="true" isShowTickLabels="false" isShowTickMarks="false">
+                    <plot>
+                        <!-- Un color distinto para cada barra (en orden) -->
+                        <seriesColor seriesOrder="0" color="#E67E22"/>
+                        <seriesColor seriesOrder="1" color="#2980B9"/>
+                        <seriesColor seriesOrder="2" color="#27AE60"/>
+                        <seriesColor seriesOrder="3" color="#C0392B"/>
+                        <seriesColor seriesOrder="4" color="#8E44AD"/>
+                        <seriesColor seriesOrder="5" color="#F1C40F"/>
+                        <seriesColor seriesOrder="6" color="#16A085"/>
+                        <seriesColor seriesOrder="7" color="#7F8C8D"/>
+                        <seriesColor seriesOrder="8" color="#D35400"/>
+                        <seriesColor seriesOrder="9" color="#2C3E50"/>
+                        <seriesColor seriesOrder="10" color="#E84393"/>
+                        <seriesColor seriesOrder="11" color="#6D4C41"/>
+                    </plot>
+                    <itemLabel color="#000000"/>
+                    <categoryAxisFormat>
+                        <axisFormat/>
+                    </categoryAxisFormat>
+                    <valueAxisLabelExpression><![CDATA["Número de salas"]]></valueAxisLabelExpression>
+                    <valueAxisFormat>
+                        <axisFormat/>
+                    </valueAxisFormat>
+                </barPlot>
+            </barChart>
+        </band>
+    </summary>
+</jasperReport>

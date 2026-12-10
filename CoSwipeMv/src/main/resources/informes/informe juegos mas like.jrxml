@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HU-2 — Gráfico de los juegos con más LIKE -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="informe_juegos_mas_like" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="7a2d3b20-2c8f-4d4b-8b66-1b2e3c4d5e02">
+
+    <!-- ===== Estilos ===== -->
+    <style name="estilo_base" isDefault="true" fontName="SansSerif" fontSize="10"/>
+    <style name="estilo_cabecera" mode="Opaque" backcolor="#2E3A59" forecolor="#FFFFFF" fontSize="10" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="estilo_fila" mode="Opaque" backcolor="#FFFFFF" vTextAlign="Middle">
+        <!-- El juego con más LIKE (primera fila) aparece resaltado -->
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} == 1]]></conditionExpression>
+            <style mode="Opaque" backcolor="#FFE8A3" forecolor="#7A4B00" isBold="true"/>
+        </conditionalStyle>
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+            <style mode="Opaque" backcolor="#F2F4F8"/>
+        </conditionalStyle>
+    </style>
+
+    <!-- ===== Parámetros ===== -->
+    <parameter name="fecha_inicio" class="java.util.Date"/>
+    <parameter name="fecha_fin" class="java.util.Date"/>
+    <!-- Opcional: total de LIKE de todos los juegos del periodo. Si no se pasa, se usa la suma del top 10 -->
+    <parameter name="total_likes_periodo" class="java.lang.Integer"/>
+
+    <!-- ===== Campos (uno por videojuego, ya ordenados de mayor a menor y limitados a 10) ===== -->
+    <field name="nombre_juego" class="java.lang.String"/>
+    <field name="numero_likes" class="java.lang.Integer"/>
+
+    <sortField name="numero_likes" order="Descending"/>
+
+    <!-- ===== Variables ===== -->
+    <variable name="total_juegos" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{nombre_juego}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+    <variable name="suma_likes" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{numero_likes}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <!-- ===== Título ===== -->
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30" forecolor="#2E3A59" uuid="a2000000-0000-0000-0000-000000000001"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[Videojuegos con más LIKE]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="32" width="320" height="20" uuid="a2000000-0000-0000-0000-000000000002"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["Periodo: "
+    + ($P{fecha_inicio} == null ? "—" : new java.text.SimpleDateFormat("dd/MM/yyyy", new java.util.Locale("es", "ES")).format($P{fecha_inicio}))
+    + " al "
+    + ($P{fecha_fin} == null ? "—" : new java.text.SimpleDateFormat("dd/MM/yyyy", new java.util.Locale("es", "ES")).format($P{fecha_fin}))]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="320" y="32" width="235" height="20" forecolor="#666666" uuid="a2000000-0000-0000-0000-000000000003"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy 'a las' HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="60" width="555" height="1" forecolor="#2E3A59" uuid="a2000000-0000-0000-0000-000000000004"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== Cabecera de columnas (solo si hay datos) ===== -->
+    <columnHeader>
+        <band height="24">
+            <printWhenExpression><![CDATA[$V{total_juegos} > 0]]></printWhenExpression>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="0" y="0" width="80" height="24" uuid="b2000000-0000-0000-0000-000000000001"/>
+                <text><![CDATA[Posición]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="80" y="0" width="335" height="24" uuid="b2000000-0000-0000-0000-000000000002"/>
+                <text><![CDATA[Videojuego]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="415" y="0" width="140" height="24" uuid="b2000000-0000-0000-0000-000000000003"/>
+                <text><![CDATA[Número de LIKE]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== Detalle: un videojuego por fila (máximo 10) ===== -->
+    <detail>
+        <band height="22">
+            <printWhenExpression><![CDATA[$V{REPORT_COUNT} <= 10]]></printWhenExpression>
+            <textField>
+                <reportElement style="estilo_fila" x="0" y="0" width="80" height="22" uuid="c2000000-0000-0000-0000-000000000001"/>
+                <box><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$V{REPORT_COUNT} == 1 ? "★ 1" : String.valueOf($V{REPORT_COUNT})]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="80" y="0" width="335" height="22" uuid="c2000000-0000-0000-0000-000000000002"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textFieldExpression><![CDATA[$F{nombre_juego}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="415" y="0" width="140" height="22" uuid="c2000000-0000-0000-0000-000000000003"/>
+                <box rightPadding="10"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[String.format(new java.util.Locale("es", "ES"), "%,d", $F{numero_likes})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== Pie de página ===== -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="355" y="0" width="160" height="20" forecolor="#888888" uuid="d2000000-0000-0000-0000-000000000001"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="515" y="0" width="40" height="20" forecolor="#888888" uuid="d2000000-0000-0000-0000-000000000002"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- ===== Resumen: total, aviso y gráfico de barras ===== -->
+    <summary>
+        <band height="330">
+            <!-- Total de LIKE del periodo -->
+            <textField>
+                <reportElement x="0" y="14" width="555" height="20" uuid="e2000000-0000-0000-0000-000000000001">
+                    <printWhenExpression><![CDATA[$V{total_juegos} > 0]]></printWhenExpression>
+                </reportElement>
+                <textElement><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total de LIKE del periodo: "
+    + String.format(new java.util.Locale("es", "ES"), "%,d",
+        $P{total_likes_periodo} != null ? $P{total_likes_periodo} : $V{suma_likes})]]></textFieldExpression>
+            </textField>
+
+            <!-- Escenario 2: no hay LIKE en el rango elegido -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="14" width="555" height="30" forecolor="#8A5A00" backcolor="#FFF4D6" uuid="e2000000-0000-0000-0000-000000000002">
+                    <printWhenExpression><![CDATA[$V{total_juegos} == 0]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="8"><pen lineWidth="0.75" lineColor="#E0B04A"/></box>
+                <textElement verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[No hay LIKE a videojuegos en este periodo]]></text>
+            </staticText>
+
+            <!-- Gráfico de barras: una barra por juego, cada una de un color (no se pinta si no hay datos) -->
+            <barChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="0" y="44" width="555" height="280" uuid="e2000000-0000-0000-0000-000000000003">
+                        <printWhenExpression><![CDATA[$V{total_juegos} > 0]]></printWhenExpression>
+                    </reportElement>
+                    <chartTitle color="#2E3A59">
+                        <font size="12" isBold="true"/>
+                        <titleExpression><![CDATA["Top 10 videojuegos por número de LIKE"]]></titleExpression>
+                    </chartTitle>
+                    <chartSubtitle/>
+                    <chartLegend position="Right"/>
+                </chart>
+                <categoryDataset>
+                    <dataset resetType="Report"/>
+                    <categorySeries>
+                        <!-- Cada juego es su propia serie para que cada barra tenga un color distinto -->
+                        <seriesExpression><![CDATA[$V{REPORT_COUNT} + ". " + $F{nombre_juego}]]></seriesExpression>
+                        <categoryExpression><![CDATA["Videojuegos"]]></categoryExpression>
+                        <valueExpression><![CDATA[$V{REPORT_COUNT} <= 10 ? $F{numero_likes} : null]]></valueExpression>
+                        <labelExpression><![CDATA[String.valueOf($F{numero_likes})]]></labelExpression>
+                    </categorySeries>
+                </categoryDataset>
+                <barPlot isShowLabels="true" isShowTickLabels="false" isShowTickMarks="false">
+                    <plot>
+                        <!-- 1.º (el más votado) en dorado/naranja intenso para resaltarlo -->
+                        <seriesColor seriesOrder="0" color="#E67E22"/>
+                        <seriesColor seriesOrder="1" color="#2980B9"/>
+                        <seriesColor seriesOrder="2" color="#27AE60"/>
+                        <seriesColor seriesOrder="3" color="#C0392B"/>
+                        <seriesColor seriesOrder="4" color="#8E44AD"/>
+                        <seriesColor seriesOrder="5" color="#F1C40F"/>
+                        <seriesColor seriesOrder="6" color="#16A085"/>
+                        <seriesColor seriesOrder="7" color="#7F8C8D"/>
+                        <seriesColor seriesOrder="8" color="#D35400"/>
+                        <seriesColor seriesOrder="9" color="#2C3E50"/>
+                    </plot>
+                    <itemLabel color="#000000"/>
+                    <categoryAxisFormat>
+                        <axisFormat/>
+                    </categoryAxisFormat>
+                    <valueAxisLabelExpression><![CDATA["Número de LIKE"]]></valueAxisLabelExpression>
+                    <valueAxisFormat>
+                        <axisFormat/>
+                    </valueAxisFormat>
+                </barPlot>
+            </barChart>
+        </band>
+    </summary>
+</jasperReport>

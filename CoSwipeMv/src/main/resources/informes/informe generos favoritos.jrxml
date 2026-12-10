@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HU-3 — Gráfico circular de mis géneros favoritos -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="informe_generos_favoritos" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="8b3e4c30-3d9a-4e5c-9c77-2c3f4d5e6f03">
+
+    <!-- ===== Estilos ===== -->
+    <style name="estilo_base" isDefault="true" fontName="SansSerif" fontSize="10"/>
+    <style name="estilo_cabecera" mode="Opaque" backcolor="#2E3A59" forecolor="#FFFFFF" fontSize="10" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="estilo_fila" mode="Opaque" backcolor="#FFFFFF" vTextAlign="Middle">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+            <style mode="Opaque" backcolor="#F2F4F8"/>
+        </conditionalStyle>
+    </style>
+    <style name="estilo_total" mode="Opaque" backcolor="#DDE2EC" isBold="true" vTextAlign="Middle"/>
+
+    <!-- ===== Parámetros ===== -->
+    <parameter name="nombre_usuario" class="java.lang.String">
+        <defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+    </parameter>
+    <!-- "Películas" | "Series" | "Videojuegos" | "Todos" -->
+    <parameter name="tipo_contenido" class="java.lang.String">
+        <defaultValueExpression><![CDATA["Todos"]]></defaultValueExpression>
+    </parameter>
+
+    <!-- ===== Campos (un registro por género, ya agrupado) ===== -->
+    <field name="genero" class="java.lang.String"/>
+    <field name="numero_likes" class="java.lang.Integer"/>
+
+    <sortField name="numero_likes" order="Descending"/>
+
+    <!-- ===== Variables ===== -->
+    <variable name="total_generos" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{genero}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+    <variable name="total_likes" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{numero_likes}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <!-- ===== Título ===== -->
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30" forecolor="#2E3A59" uuid="a3000000-0000-0000-0000-000000000001"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[Mis géneros favoritos]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="32" width="320" height="20" uuid="a3000000-0000-0000-0000-000000000002"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA[($P{nombre_usuario}.isEmpty() ? "" : $P{nombre_usuario} + " · ") + "Tipo: " + $P{tipo_contenido}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="320" y="32" width="235" height="20" forecolor="#666666" uuid="a3000000-0000-0000-0000-000000000003"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy 'a las' HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="60" width="555" height="1" forecolor="#2E3A59" uuid="a3000000-0000-0000-0000-000000000004"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== Cabecera de la tabla (solo si hay datos) ===== -->
+    <columnHeader>
+        <band height="24">
+            <printWhenExpression><![CDATA[$V{total_generos} > 0]]></printWhenExpression>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="0" y="0" width="275" height="24" uuid="b3000000-0000-0000-0000-000000000001"/>
+                <text><![CDATA[Género]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="275" y="0" width="140" height="24" uuid="b3000000-0000-0000-0000-000000000002"/>
+                <text><![CDATA[Número de LIKE]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="415" y="0" width="140" height="24" uuid="b3000000-0000-0000-0000-000000000003"/>
+                <text><![CDATA[Porcentaje]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== Detalle: un género por fila ===== -->
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement style="estilo_fila" x="0" y="0" width="275" height="22" uuid="c3000000-0000-0000-0000-000000000001"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textFieldExpression><![CDATA[$F{genero}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="275" y="0" width="140" height="22" uuid="c3000000-0000-0000-0000-000000000002"/>
+                <box rightPadding="10"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[String.format(new java.util.Locale("es", "ES"), "%,d", $F{numero_likes})]]></textFieldExpression>
+            </textField>
+            <!-- "Auto": usa el valor de la fila y el total final del informe -->
+            <textField evaluationTime="Auto">
+                <reportElement style="estilo_fila" x="415" y="0" width="140" height="22" uuid="c3000000-0000-0000-0000-000000000003"/>
+                <box rightPadding="10"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$V{total_likes} == 0 ? "0 %" :
+    String.format(new java.util.Locale("es", "ES"), "%.1f %%", $F{numero_likes} * 100.0 / $V{total_likes})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== Pie de página ===== -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="355" y="0" width="160" height="20" forecolor="#888888" uuid="d3000000-0000-0000-0000-000000000001"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="515" y="0" width="40" height="20" forecolor="#888888" uuid="d3000000-0000-0000-0000-000000000002"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- ===== Resumen: fila de total o aviso sin datos ===== -->
+    <summary>
+        <band height="320">
+            <!-- Fila de total -->
+            <staticText>
+                <reportElement style="estilo_total" x="0" y="0" width="275" height="24" uuid="e3000000-0000-0000-0000-000000000001">
+                    <printWhenExpression><![CDATA[$V{total_generos} > 0]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="6"/>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+            <textField>
+                <reportElement style="estilo_total" x="275" y="0" width="140" height="24" uuid="e3000000-0000-0000-0000-000000000002">
+                    <printWhenExpression><![CDATA[$V{total_generos} > 0]]></printWhenExpression>
+                </reportElement>
+                <box rightPadding="10"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[String.format(new java.util.Locale("es", "ES"), "%,d", $V{total_likes})]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="estilo_total" x="415" y="0" width="140" height="24" uuid="e3000000-0000-0000-0000-000000000003">
+                    <printWhenExpression><![CDATA[$V{total_generos} > 0]]></printWhenExpression>
+                </reportElement>
+                <box rightPadding="10"/>
+                <textElement textAlignment="Right"/>
+                <text><![CDATA[100 %]]></text>
+            </staticText>
+
+            <!-- Gráfico circular: una porción por género, cada una de un color (no aparece si no hay datos) -->
+            <pieChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="57" y="40" width="440" height="270" uuid="f3000000-0000-0000-0000-000000000001">
+                        <printWhenExpression><![CDATA[$V{total_generos} > 0]]></printWhenExpression>
+                    </reportElement>
+                    <chartTitle color="#2E3A59">
+                        <font size="12" isBold="true"/>
+                        <titleExpression><![CDATA["Porcentaje de LIKE por género"]]></titleExpression>
+                    </chartTitle>
+                    <chartSubtitle/>
+                    <chartLegend position="Right"/>
+                </chart>
+                <pieDataset>
+                    <dataset resetType="Report"/>
+                    <!-- Una porción por género, generada a partir de los datos -->
+                    <keyExpression><![CDATA[$F{genero}]]></keyExpression>
+                    <valueExpression><![CDATA[$F{numero_likes}]]></valueExpression>
+                </pieDataset>
+                <piePlot isShowLabels="true" isCircular="true" labelFormat="{0}: {2}" legendLabelFormat="{0}">
+                    <plot>
+                        <!-- Un color distinto para cada porción (en orden) -->
+                        <seriesColor seriesOrder="0" color="#E67E22"/>  <!-- naranja -->
+                        <seriesColor seriesOrder="1" color="#2980B9"/>  <!-- azul -->
+                        <seriesColor seriesOrder="2" color="#27AE60"/>  <!-- verde -->
+                        <seriesColor seriesOrder="3" color="#C0392B"/>  <!-- rojo -->
+                        <seriesColor seriesOrder="4" color="#8E44AD"/>  <!-- morado -->
+                        <seriesColor seriesOrder="5" color="#F1C40F"/>  <!-- amarillo -->
+                        <seriesColor seriesOrder="6" color="#16A085"/>  <!-- turquesa -->
+                        <seriesColor seriesOrder="7" color="#7F8C8D"/>  <!-- gris -->
+                        <seriesColor seriesOrder="8" color="#D35400"/>  <!-- calabaza -->
+                        <seriesColor seriesOrder="9" color="#2C3E50"/>  <!-- azul oscuro -->
+                        <seriesColor seriesOrder="10" color="#E84393"/> <!-- rosa -->
+                        <seriesColor seriesOrder="11" color="#6D4C41"/> <!-- marrón -->
+                    </plot>
+                    <itemLabel color="#000000" backgroundColor="#FFFFFF"/>
+                </piePlot>
+            </pieChart>
+
+            <!-- Escenario 2: no hay LIKE del tipo elegido -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="555" height="30" forecolor="#8A5A00" backcolor="#FFF4D6" uuid="e3000000-0000-0000-0000-000000000004">
+                    <printWhenExpression><![CDATA[$V{total_generos} == 0]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="8"><pen lineWidth="0.75" lineColor="#E0B04A"/></box>
+                <textElement verticalAlignment="Middle"><font size="11" isBold="true"/></textElement>
+                <text><![CDATA[Aún no has dado LIKE a ningún título de este tipo]]></text>
+            </staticText>
+        </band>
+    </summary>
+</jasperReport>
