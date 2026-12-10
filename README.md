@@ -14,20 +14,12 @@ CoSwipeMv/
     │   │       └── mycompany/coswipemv/
     │   │           ├── <b>CoSwipeMv.java</b>           ← Main
     │   │           ├── modelo/                  ← M
-    │   │           │   ├── <b>Sala.java</b>              POJO
-    │   │           │   ├── <b>Participante.java</b>      POJO
-    │   │           │   ├── <b>Contenido.java</b>         POJO
-    │   │           │   ├── <b>Voto.java</b>              POJO
     │   │           │   ├── <b>Usuario.java</b>           POJO
     │   │           │   ├── <b>ModeloApp.java</b>
     │   │           │   ├── <b>GestorUsuarios.java</b>
     │   │           │   ├── <b>PeliculaAPI.java</b>
     │   │           │   └── <b>VideojuegosAPI.java</b>
     │   │           ├── dao/
-    │   │           │   ├── <b>SalaDAO.java</b>
-    │   │           │   ├── <b>ParticipanteDAO.java</b>
-    │   │           │   ├── <b>ContenidoDAO.java</b>
-    │   │           │   ├── <b>VotoDAO.java</b>
     │   │           │   └── <b>UsuarioDAO.java</b>
     │   │           ├── servicio/
     │   │           │   └── <b>GestorInformes.java</b>
