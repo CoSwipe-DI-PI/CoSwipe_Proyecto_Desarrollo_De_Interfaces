@@ -1,4 +1,4 @@
-GestorUsuarios: sin GestorUsuarios, el registro todavía no estará conectado a la pantalla, pero no da error.
+GestorUsuarios: sin GestorUsuarios, el registro todavía no esta conectado a la pantalla, pero no da error.
 
 <pre>
 CoSwipeMv/
