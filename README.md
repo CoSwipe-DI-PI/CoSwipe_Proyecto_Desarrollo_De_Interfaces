@@ -1,8 +1,7 @@
-GestorUsuarios: sin GestorUsuarios, el registro todavía no esta conectado a la pantalla, pero no da error.
 
 <pre>
 CoSwipeMv/
-├── <b>pom.xml</b>                           (dependencias: JasperReports…)
+├── <b>pom.xml</b>
 ├── libs/
 │   └── <b>Componentes.jar</b>
 └── src/
@@ -10,33 +9,25 @@ CoSwipeMv/
     │   ├── java/
     │   │   └── com/
     │   │       ├── dam/informes/servicio/
-    │   │       │   └── <b>GeneradorInformes.java</b>    (clase del profesor)
+    │   │       │   └── <b>GeneradorInformes.java</b>
     │   │       └── mycompany/coswipemv/
-    │   │           ├── <b>CoSwipeMv.java</b>           ← Main
-    │   │           ├── modelo/                  ← M
-    │   │           │   ├── <b>Usuario.java</b>           POJO
+    │   │           ├── <b>CoSwipeMv.java</b>              ← Main
+    │   │           ├── control/                    ← C
+    │   │           │   └── <b>ControlApp.java</b>
+    │   │           ├── modelo/                     ← M
     │   │           │   ├── <b>ModeloApp.java</b>
-    │   │           │   ├── <b>GestorUsuarios.java</b>
     │   │           │   ├── <b>PeliculaAPI.java</b>
     │   │           │   └── <b>VideojuegosAPI.java</b>
-    │   │           ├── dao/
-    │   │           │   └── <b>UsuarioDAO.java</b>
-    │   │           ├── servicio/
-    │   │           │   └── <b>GestorInformes.java</b>
-    │   │           ├── vista/                   ← V
-    │   │           │   ├── <b>VentanaRegistro.java</b>
-    │   │           │   ├── <b>PantallaInicial.java + .form</b>
-    │   │           │   ├── <b>PantallaCarga.java + .form</b>
-    │   │           │   ├── <b>crearSalaPeliSerie.java + .form</b>
-    │   │           │   ├── <b>crearSalaVideojuego.java + .form</b>
-    │   │           │   ├── <b>MatchScreen.java + .form</b>
-    │   │           │   └── <b>CoSwipeMatchUI.java + .form</b>
-    │   │           └── control/                 ← C
-    │   │               └── <b>ControlApp.java</b>
+    │   │           └── vista/                      ← V
+    │   │               ├── <b>CoSwipeMatchUI.java</b>
+    │   │               ├── <b>MatchScreen.java</b>
+    │   │               ├── <b>PantallaCarga.java</b>
+    │   │               ├── <b>PantallaInicial.java</b>
+    │   │               ├── <b>crearSalaPeliSerie.java</b>
+    │   │               └── <b>crearSalaVideojuego.java</b>
     │   └── resources/
     │       ├── imagenes/
-    │       │   └── logo.png
+    │       │   └── <b>Logo.png</b>
     │       └── informes/
-    │           └── votos.jrxml
     └── test/
 </pre>
