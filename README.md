@@ -34,10 +34,10 @@ CoSwipeMv/
     │       ├── imagenes/
     │       │   └── Logo.png
     │       └── informes/                           ← Plantillas Jasper
-    │           ├── ficha_titulo.jrxml
-    │           ├── matches_genero_plataforma.jrxml
-    │           ├── mis_matches.jrxml
-    │           ├── panel_actividad_v2.jrxml
-    │           └── resumen_sala.jrxml
+    │           ├── <b>ficha_titulo.jrxml</b>
+    │           ├── <b>matches_genero_plataforma.jrxml</b>
+    │           ├── <b>mis_matches.jrxml</b>
+    │           ├── <b>panel_actividad_v2.jrxml</b>
+    │           └── <b>resumen_sala.jrxml</b>
     └── test/
 </pre>
