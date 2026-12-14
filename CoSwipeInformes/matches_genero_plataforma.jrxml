@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="matches_genero_plataforma" pageWidth="842" pageHeight="595" whenNoDataType="NoDataSection" columnWidth="762" leftMargin="40" rightMargin="40" topMargin="0" bottomMargin="0" uuid="3b9e4c71-8a2d-4f0e-9c6b-5d1a7e2f8c11">
+	<style name="tituloPrincipal" forecolor="#8F00FF" fontName="SansSerif" fontSize="20" isBold="true"/>
+	<style name="texto" forecolor="#FFFFFF" fontName="SansSerif" fontSize="11"/>
+	<style name="secundario" forecolor="#FFFFFF" fontName="SansSerif" fontSize="10"/>
+	<style name="cabecera" forecolor="#FFFFFF" fontName="SansSerif" fontSize="10" isBold="true"/>
+	<style name="total" forecolor="#8F00FF" fontName="SansSerif" fontSize="10" isBold="true"/>
+	<style name="celda" forecolor="#FFFFFF" hTextAlign="Center" vTextAlign="Middle" fontName="SansSerif" fontSize="10"/>
+	<parameter name="tipo" class="java.lang.String"/>
+	<parameter name="fechaInicio" class="java.util.Date"/>
+	<parameter name="fechaFin" class="java.util.Date"/>
+	<queryString>
+		<![CDATA[SELECT m.id_match, m.genero, m.plataforma
+FROM matchfinal m
+JOIN sala s ON m.sala_id = s.id
+WHERE s.tipo = $P{tipo}
+  AND m.fecha_match BETWEEN $P{fechaInicio} AND $P{fechaFin}
+ORDER BY m.genero, m.plataforma]]>
+	</queryString>
+	<field name="id_match" class="java.lang.Long"/>
+	<field name="genero" class="java.lang.String"/>
+	<field name="plataforma" class="java.lang.String"/>
+	<background>
+		<band height="595">
+			<rectangle>
+				<reportElement mode="Opaque" x="-40" y="0" width="842" height="595" backcolor="#000000" uuid="b03ce541-fbc6-4fc0-a384-f1dceed4aeee"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+		</band>
+	</background>
+	<title>
+		<band height="90">
+			<textField>
+				<reportElement style="tituloPrincipal" x="0" y="20" width="762" height="34" uuid="12ccb26e-23aa-449a-b42c-025c9ebd828f"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA["Matches por género y plataforma"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="secundario" x="0" y="58" width="762" height="16" uuid="8bfb9745-24ee-4917-8c07-5df9c4a42b14"/>
+				<textFieldExpression><![CDATA["Tipo de sala: " + $P{tipo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement style="secundario" x="0" y="74" width="762" height="16" uuid="6764631e-3d7e-418d-a95a-f5d9acba57d1"/>
+				<textFieldExpression><![CDATA["Periodo: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{fechaInicio}) + " — " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{fechaFin})]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="89" width="762" height="1" forecolor="#8F00FF" uuid="2d20318e-348e-4468-bc02-1743d4290fe1"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineColor="#8F00FF"/>
+				</graphicElement>
+			</line>
+			<image>
+				<reportElement x="710" y="20" width="60" height="52" uuid="15d0e021-c850-42b2-b578-d298eb9412c2"/>
+				<imageExpression><![CDATA["https://avatars.githubusercontent.com/u/344488511?s=200&v=4"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageFooter>
+		<band height="30">
+			<textField>
+				<reportElement style="secundario" x="0" y="8" width="762" height="16" uuid="68b5b375-4965-4982-9eac-2369743af6cd"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="340">
+			<crosstab>
+				<reportElement x="0" y="10" width="762" height="320" uuid="bf79d6b5-bc2c-4fc6-85da-71f1cc794543"/>
+				<rowGroup name="genero" width="180" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{genero}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents backcolor="#000000" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineColor="#36454F"/>
+							</box>
+							<textField>
+								<reportElement style="cabecera" x="0" y="0" width="180" height="25" uuid="0108b0c2-9be8-48cc-85bc-cfa767a35e18"/>
+								<textElement verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{genero}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents backcolor="#000000" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineColor="#36454F"/>
+							</box>
+							<staticText>
+								<reportElement style="total" x="0" y="0" width="180" height="25" uuid="e111fb94-4d71-4d66-bf43-0eb1f46c9a16"/>
+								<textElement verticalAlignment="Middle"/>
+								<text><![CDATA[Total por género]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="plataforma" height="30" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{plataforma}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents backcolor="#000000" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineColor="#36454F"/>
+							</box>
+							<textField>
+								<reportElement style="cabecera" x="0" y="0" width="80" height="30" uuid="285f5478-d746-4a6f-af6f-0180144a6535"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{plataforma}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents backcolor="#000000" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineColor="#36454F"/>
+							</box>
+							<staticText>
+								<reportElement style="total" x="0" y="0" width="80" height="30" uuid="07add71f-d7ea-40f6-a080-d47471f68a0a"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Total]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="numMatches" class="java.lang.Integer" calculation="Count">
+					<measureExpression><![CDATA[$F{id_match}]]></measureExpression>
+				</measure>
+				<crosstabCell width="80" height="25">
+					<cellContents backcolor="#000000" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineColor="#36454F"/>
+						</box>
+						<textField>
+							<reportElement style="celda" x="0" y="0" width="80" height="25" uuid="b2b22009-7d0e-49b3-b2bf-fd1ed1535ea0"/>
+							<textFieldExpression><![CDATA[$V{numMatches}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="80" height="25" columnTotalGroup="plataforma">
+					<cellContents backcolor="#36454F" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineColor="#36454F"/>
+						</box>
+						<textField>
+							<reportElement style="celda" x="0" y="0" width="80" height="25" forecolor="#FFFFFF" uuid="52d46a5b-be74-4a14-af90-b5e0cfd4f751"/>
+							<textFieldExpression><![CDATA[$V{numMatches}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="80" height="25" rowTotalGroup="genero">
+					<cellContents backcolor="#36454F" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineColor="#36454F"/>
+						</box>
+						<textField>
+							<reportElement style="celda" x="0" y="0" width="80" height="25" forecolor="#FFFFFF" uuid="9f63ef84-fe79-4814-a890-54411138cfe2"/>
+							<textFieldExpression><![CDATA[$V{numMatches}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="80" height="25" rowTotalGroup="genero" columnTotalGroup="plataforma">
+					<cellContents backcolor="#8F00FF" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineColor="#8F00FF"/>
+						</box>
+						<textField>
+							<reportElement style="celda" x="0" y="0" width="80" height="25" forecolor="#FFFFFF" uuid="f8fefeeb-036c-4aec-a34d-5ce0fc59b5ab"/>
+							<textFieldExpression><![CDATA[$V{numMatches}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+		</band>
+	</summary>
+	<noData>
+		<band height="60">
+			<textField>
+				<reportElement style="texto" x="0" y="20" width="762" height="24" uuid="d9aaf6b8-3707-4d9a-8429-78a4eab17e31"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["No hay matches en este periodo"]]></textFieldExpression>
+			</textField>
+		</band>
+	</noData>
+</jasperReport>
