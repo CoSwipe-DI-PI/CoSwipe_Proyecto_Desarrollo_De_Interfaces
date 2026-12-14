@@ -1,9 +1,14 @@
-
 <pre>
 CoSwipeMv/
-├── <b>pom.xml</b>
+├── pom.xml
 ├── libs/
-│   └── <b>Componentes.jar</b>
+│   └── <b>Componentes.jar</b>                     ← Componentes.jar original
+├── libs-repo/                              ← Copia Componentes.jar para Maven
+│   └── com/coswipe/Componentes/
+│       ├── 1.0.0/
+│       │   ├── <b>Componentes-1.0.0.jar</b>
+│       │   └── Componentes-1.0.0.pom
+│       └── maven-metadata-local.xml
 └── src/
     ├── main/
     │   ├── java/
@@ -27,7 +32,12 @@ CoSwipeMv/
     │   │               └── <b>crearSalaVideojuego.java</b>
     │   └── resources/
     │       ├── imagenes/
-    │       │   └── <b>Logo.png</b>
-    │       └── informes/
+    │       │   └── Logo.png
+    │       └── informes/                           ← Plantillas Jasper
+    │           ├── ficha_titulo.jrxml
+    │           ├── matches_genero_plataforma.jrxml
+    │           ├── mis_matches.jrxml
+    │           ├── panel_actividad_v2.jrxml
+    │           └── resumen_sala.jrxml
     └── test/
 </pre>
