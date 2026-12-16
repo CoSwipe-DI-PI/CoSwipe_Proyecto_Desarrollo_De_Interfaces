@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ficha_titulo" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40" uuid="6f1c2a10-1d3b-4c55-9a7e-0b1f2e3d4a01">
+	<style name="tituloPrincipal" forecolor="#8F00FF" fontName="SansSerif" fontSize="20" isBold="true"/>
+	<style name="tituloFicha" forecolor="#000000" fontName="SansSerif" fontSize="18" isBold="true"/>
+	<style name="texto" forecolor="#000000" fontName="SansSerif" fontSize="11"/>
+	<style name="secundario" forecolor="#36454F" fontName="SansSerif" fontSize="10"/>
+	<style name="seccion" forecolor="#8F00FF" fontName="SansSerif" fontSize="13" isBold="true"/>
+	<style name="cabecera" forecolor="#8F00FF" fontName="SansSerif" fontSize="10" isBold="true"/>
+	<subDataset name="dsPlataformas" uuid="b2c3d4e5-0001-4000-8000-000000000001">
+		<field name="nombre" class="java.lang.String"/>
+		<field name="modalidad" class="java.lang.String"/>
+	</subDataset>
+	<field name="estado" class="java.lang.String"/>
+	<field name="titulo" class="java.lang.String"/>
+	<field name="anio" class="java.lang.Integer"/>
+	<field name="puntuacion" class="java.lang.Double"/>
+	<field name="sinopsis" class="java.lang.String"/>
+	<field name="caratula" class="java.lang.String"/>
+	<field name="plataformas" class="java.lang.Object"/>
+	<title>
+		<band height="50">
+			<textField>
+				<reportElement style="tituloPrincipal" x="0" y="0" width="515" height="34" uuid="6df5c605-7d4f-453d-8a9d-ce44e083b4d6"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA["Ficha del título"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="40" width="515" height="1" forecolor="#8F00FF" uuid="092a276f-ac91-4452-b4eb-9dcf013e6d44"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineColor="#8F00FF"/>
+				</graphicElement>
+			</line>
+			<image>
+				<reportElement x="450" y="-18" width="60" height="52" uuid="da9db206-a930-4fa3-ac9f-693ffc5741f5"/>
+				<imageExpression><![CDATA["https://avatars.githubusercontent.com/u/344488511?s=200&v=4"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<detail>
+		<band height="460" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement style="texto" x="0" y="0" width="515" height="40" uuid="eacaef42-cbcb-40f6-9fc4-3c618cd0aa21">
+					<printWhenExpression><![CDATA[$F{estado} != null && $F{estado}.equals("ERROR")]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["No se pudo cargar la ficha, inténtalo más tarde"]]></textFieldExpression>
+			</textField>
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Top" onErrorType="Blank">
+				<reportElement x="0" y="0" width="160" height="240" uuid="d542c8d4-1e54-4ea7-aaff-160d60d292be">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineColor="#36454F"/>
+				</box>
+				<imageExpression><![CDATA[$F{caratula}]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="true">
+				<reportElement style="tituloFicha" x="180" y="0" width="335" height="30" uuid="848f0f4a-70f9-43e9-b5ec-a11be12ea1b2">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="secundario" x="180" y="36" width="335" height="20" uuid="000e4c51-620a-4c7a-9ad8-178542a86480">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA["Año: " + $F{anio} + "   ·   Puntuación: " + $F{puntuacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="seccion" x="180" y="70" width="335" height="20" uuid="b6de0a1c-42ac-4e54-b86c-0ee3d1d93171">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Sinopsis]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="texto" x="180" y="94" width="335" height="146" uuid="cc36b67b-a18b-4be5-a48c-f40761cd94de">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified"/>
+				<textFieldExpression><![CDATA[$F{sinopsis}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="seccion" x="0" y="260" width="515" height="22" uuid="a1906c5c-6c64-41f0-84ce-9d1f12d823c0">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Plataformas disponibles]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="284" width="515" height="1" forecolor="#36454F" uuid="1eb813b2-f32d-406b-af26-46554059b1b8">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#36454F"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="cabecera" x="0" y="290" width="250" height="18" uuid="5fe7e7e9-1875-4b09-911f-3510e3081a00">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Plataforma]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="260" y="290" width="255" height="18" uuid="42fecebf-c511-441f-8dd3-9da2d326834b">
+					<printWhenExpression><![CDATA[$F{estado} == null || $F{estado}.equals("OK")]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Modalidad]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="0" y="312" width="515" height="130" uuid="28a186b7-8f72-4b0d-981c-1f1c3efd6301">
+					<printWhenExpression><![CDATA[($F{estado} == null || $F{estado}.equals("OK")) && ($F{plataformas} instanceof com.fasterxml.jackson.databind.node.ArrayNode && ((com.fasterxml.jackson.databind.node.ArrayNode)$F{plataformas}).size() > 0)]]></printWhenExpression>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="dsPlataformas" uuid="245e6630-5c07-475a-be67-bcc656b5f05b">
+						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JsonDataSource)$P{REPORT_DATA_SOURCE}).subDataSource("plataformas")]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="22" width="515">
+						<textField isBlankWhenNull="true">
+							<reportElement style="texto" x="0" y="2" width="250" height="18" uuid="6a5bbc67-b425-4868-8ee4-e227475d979f"/>
+							<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+						</textField>
+						<textField isBlankWhenNull="true">
+							<reportElement style="secundario" x="260" y="2" width="255" height="18" uuid="c6b30673-690b-4d13-9a74-c9791b2950a9"/>
+							<textFieldExpression><![CDATA[$F{modalidad}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<textField isBlankWhenNull="true">
+				<reportElement style="secundario" x="0" y="312" width="515" height="20" uuid="d9bb949d-af3a-4686-83cc-30297a7f12bc">
+					<printWhenExpression><![CDATA[($F{estado} == null || $F{estado}.equals("OK")) && !($F{plataformas} instanceof com.fasterxml.jackson.databind.node.ArrayNode && ((com.fasterxml.jackson.databind.node.ArrayNode)$F{plataformas}).size() > 0)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA["Sin disponibilidad conocida"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30">
+			<textField>
+				<reportElement style="secundario" x="0" y="8" width="515" height="16" uuid="619cdc56-8858-49de-bb41-e8ee550b8594"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<noData>
+		<band height="60">
+			<textField>
+				<reportElement style="texto" x="0" y="10" width="515" height="30" uuid="16ae5953-dff9-41f4-96a8-a984fc33f194"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["No se pudo cargar la ficha, inténtalo más tarde"]]></textFieldExpression>
+			</textField>
+		</band>
+	</noData>
+</jasperReport>
