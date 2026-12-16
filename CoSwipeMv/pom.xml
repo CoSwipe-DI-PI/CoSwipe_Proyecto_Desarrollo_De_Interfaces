@@ -30,6 +30,12 @@
         <artifactId>Componentes</artifactId>
         <version>1.0.0</version>    
     </dependency>
-</dependencies>
+    </dependencies>
 
+    <repositories>
+      <repository>
+        <id>libs-repo</id>
+        <url>file://${project.basedir}/libs-repo</url>
+      </repository>
+    </repositories>
 </project>
