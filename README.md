@@ -8,7 +8,7 @@ CoSwipeMv/
 │       ├── 1.0.0/
 │       │   ├── <b>Componentes-1.0.0.jar</b>
 │       │   └── Componentes-1.0.0.pom
-│       └── maven-metadata-local.xml
+│       └── maven-metadata.xml
 └── src/
     ├── main/
     │   ├── java/
