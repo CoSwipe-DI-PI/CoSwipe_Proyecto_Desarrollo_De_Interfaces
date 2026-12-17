@@ -30,6 +30,12 @@
         <artifactId>Componentes</artifactId>
         <version>1.0.0</version>    
     </dependency>
+    <!-- ComponentesInformes -->
+    <dependency>
+        <groupId>com.coswipe</groupId>
+        <artifactId>ComponentesInformes</artifactId>
+        <version>1.0.0</version>
+    </dependency>
     </dependencies>
 
     <repositories>
