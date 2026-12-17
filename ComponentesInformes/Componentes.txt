@@ -1,0 +1,6 @@
+ComponentesInformes/                        ← proyecto Maven aparte = la librería
+├── pom.xml                                 
+└── src/main/java/com/dam/interfaces/informes/
+    ├── <b>Rol.java</b>                    ← TODOS, REGISTRADO, ANFITRION, ADMIN
+    ├── <b>BotonInforme.java</b>           ← botón violeta con rol y "Generando…"
+    └── <b>PanelFiltroInforme.java</b>     ← fechas + tipo (HU-2, HU-4, HU-5)
