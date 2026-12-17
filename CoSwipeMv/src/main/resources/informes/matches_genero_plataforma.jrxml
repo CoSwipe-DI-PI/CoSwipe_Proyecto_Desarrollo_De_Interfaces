@@ -22,14 +22,7 @@ ORDER BY m.genero, m.plataforma]]>
 	<field name="genero" class="java.lang.String"/>
 	<field name="plataforma" class="java.lang.String"/>
 	<background>
-		<band height="595">
-			<rectangle>
-				<reportElement mode="Opaque" x="-40" y="0" width="842" height="595" backcolor="#000000" uuid="b03ce541-fbc6-4fc0-a384-f1dceed4aeee"/>
-				<graphicElement>
-					<pen lineWidth="0.0"/>
-				</graphicElement>
-			</rectangle>
-		</band>
+		<band height="595"/>
 	</background>
 	<title>
 		<band height="90">

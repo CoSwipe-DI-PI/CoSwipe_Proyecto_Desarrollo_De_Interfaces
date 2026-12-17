@@ -33,27 +33,20 @@
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<background>
-		<band height="842">
-			<rectangle>
-				<reportElement mode="Opaque" x="0" y="0" width="595" height="842" forecolor="#000000" backcolor="#000000" uuid="21cc12dd-714c-4842-a8e6-fb065b3d2b5f"/>
-				<graphicElement>
-					<pen lineWidth="0.0"/>
-				</graphicElement>
-			</rectangle>
-		</band>
+		<band height="842"/>
 	</background>
 	<pageHeader>
 		<band height="110">
 			<staticText>
-				<reportElement style="Titulo" x="40" y="40" width="515" height="28" uuid="9cd47e95-f72d-4062-a79d-2abab6f0c9f6"/>
+				<reportElement style="Titulo" x="40" y="40" width="515" height="28" forecolor="#8F00FF" uuid="9cd47e95-f72d-4062-a79d-2abab6f0c9f6"/>
 				<text><![CDATA[Resumen de la sala]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="40" y="76" width="257" height="18" uuid="5c64993e-e598-460e-bf68-9dd451dc7939"/>
+				<reportElement x="40" y="76" width="257" height="18" forecolor="#030000" uuid="5c64993e-e598-460e-bf68-9dd451dc7939"/>
 				<textFieldExpression><![CDATA["PIN: " + $P{PIN}]]></textFieldExpression>
 			</textField>
 			<textField pattern="dd/MM/yyyy HH:mm">
-				<reportElement x="298" y="76" width="257" height="18" uuid="2e07283f-4b47-4f7d-b4f0-d5bdb0e72445"/>
+				<reportElement x="298" y="76" width="257" height="18" forecolor="#030000" uuid="2e07283f-4b47-4f7d-b4f0-d5bdb0e72445"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA[$P{FECHA}]]></textFieldExpression>
 			</textField>
@@ -112,7 +105,7 @@
 	<pageFooter>
 		<band height="40">
 			<textField>
-				<reportElement x="40" y="5" width="515" height="15" uuid="0280298e-62bc-4b18-b08b-c211dab6e7b5"/>
+				<reportElement x="40" y="5" width="515" height="15" forecolor="#030000" uuid="0280298e-62bc-4b18-b08b-c211dab6e7b5"/>
 				<textElement textAlignment="Right">
 					<font size="8"/>
 				</textElement>
