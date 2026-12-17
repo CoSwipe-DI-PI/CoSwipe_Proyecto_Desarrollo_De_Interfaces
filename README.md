@@ -22,6 +22,7 @@ CoSwipeMv/
     │   │           ├── modelo/                     ← M
     │   │           │   ├── <b>ModeloApp.java</b>
     │   │           │   ├── <b>PeliculaAPI.java</b>
+    │   │           │   ├── <b>Usuario.java</b>      ← clase vacia (id,nick,admin)?
     │   │           │   └── <b>VideojuegosAPI.java</b>
     │   │           └── vista/                      ← V
     │   │               ├── <b>CoSwipeMatchUI.java</b>
