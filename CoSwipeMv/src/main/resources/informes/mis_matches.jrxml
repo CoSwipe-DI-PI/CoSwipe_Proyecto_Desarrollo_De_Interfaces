@@ -4,23 +4,23 @@
 	<style name="Base" isDefault="true" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="10"/>
 	<style name="Cabecera" style="Base" mode="Opaque" backcolor="#8F00FF" isBold="true"/>
 	<style name="Mes" style="Base" mode="Opaque" backcolor="#36454F" isBold="true"/>
-	<parameter name="ID_USUARIO" class="java.lang.Integer"/>
-	<parameter name="DESDE" class="java.sql.Timestamp"/>
-	<parameter name="HASTA" class="java.sql.Timestamp"/>
-	<parameter name="HASTA_EXCL" class="java.sql.Timestamp"/>
-	<parameter name="TIPO" class="java.lang.String"/>
+	<parameter name="id_usuario" class="java.lang.Integer"/>
+	<parameter name="desde" class="java.sql.Timestamp"/>
+	<parameter name="hasta" class="java.sql.Timestamp"/>
+	<parameter name="hasta_excl" class="java.sql.Timestamp"/>
+	<parameter name="tipo" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[SELECT m.fecha AS fecha, m.titulo AS titulo, m.plataforma AS plataforma,
-           (SELECT COUNT(*) FROM sala_usuario p
-             WHERE p.id_sala = s.id_sala AND p.abandono = FALSE) AS num_participantes
-      FROM sala_usuario su
-      JOIN sala s ON s.id_sala = su.id_sala
+		<![CDATA[SELECT m.fecha_match  AS fecha, m.titulo AS titulo, m.plataforma AS plataforma,
+           (SELECT COUNT(*) FROM sala_usuario su
+             WHERE su.id_sala = s.id_sala AND su.abandono = FALSE) AS num_participantes
+      FROM sala_usuario su2
+      JOIN sala s ON s.id_sala = su2.id_sala
       JOIN matchfinal m ON m.id_sala = s.id_sala
-     WHERE su.id_usuario = $P{ID_USUARIO}
-       AND su.abandono = FALSE
-       AND m.fecha >= $P{DESDE}
-       AND m.fecha < $P{HASTA_EXCL}
-       AND ($P{TIPO} = 'Todos' OR m.tipo = $P{TIPO})
+     WHERE su2.id_usuario = $P{id_usuario}
+       AND su2.abandono = FALSE
+       AND m.fecha >= $P{desde}
+       AND m.fecha < $P{hasta_excl}
+       AND ($P{tipo} = 'Todos' OR s.tipo = $P{tipo})
      ORDER BY m.fecha]]>
 	</queryString>
 	<field name="fecha" class="java.sql.Timestamp"/>
@@ -84,7 +84,7 @@
 				<reportElement x="40" y="68" width="515" height="18" forecolor="#030000" uuid="abad0183-6ba5-45d4-9b7a-7e91a4ce3793"/>
 				<box leftPadding="0" rightPadding="0"/>
 				<textElement verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA["Del " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{DESDE}) + " al " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{HASTA}) + "   ·   Tipo: " + $P{TIPO}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Del " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{desde}) + " al " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{hasta}) + "   ·   Tipo: " + $P{tipo}]]></textFieldExpression>
 			</textField>
 			<line>
 				<reportElement x="40" y="92" width="515" height="1" uuid="e5ba9d5e-fb44-47cd-884a-11501a167e43"/>

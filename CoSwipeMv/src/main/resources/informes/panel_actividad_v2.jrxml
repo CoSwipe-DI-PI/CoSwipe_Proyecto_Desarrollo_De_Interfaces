@@ -35,6 +35,8 @@ GROUP BY s.tipo]]>
 		<field name="total" class="java.lang.Long"/>
 	</subDataset>
 	<subDataset name="dsSemana" uuid="a1b2c3d4-0003-4000-8000-000000000003">
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="296"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="693"/>
 		<parameter name="fechaInicio" class="java.util.Date"/>
 		<parameter name="fechaFin" class="java.util.Date"/>
 		<queryString>
@@ -52,8 +54,8 @@ GROUP BY semana
 ORDER BY semana]]>
 		</queryString>
 		<field name="semana" class="java.lang.String"/>
-		<field name="salas" class="java.lang.Long"/>
-		<field name="nuevos" class="java.lang.Long"/>
+		<field name="salas" class="java.math.BigDecimal"/>
+		<field name="nuevos" class="java.math.BigDecimal"/>
 	</subDataset>
 	<parameter name="fechaInicio" class="java.util.Date"/>
 	<parameter name="fechaFin" class="java.util.Date"/>
