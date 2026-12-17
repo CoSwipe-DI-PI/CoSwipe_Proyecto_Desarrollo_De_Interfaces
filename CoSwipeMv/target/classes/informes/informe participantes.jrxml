@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HU-1 — Informe de participantes de la sala -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="informe_participantes" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail" uuid="6f1c2a10-1b7e-4c3a-9a55-0a1d2b3c4d01">
+
+    <!-- ===== Estilos ===== -->
+    <style name="estilo_base" isDefault="true" fontName="SansSerif" fontSize="10"/>
+    <style name="estilo_cabecera" mode="Opaque" backcolor="#2E3A59" forecolor="#FFFFFF" fontSize="10" isBold="true"
+           hTextAlign="Center" vTextAlign="Middle"/>
+    <style name="estilo_fila" mode="Opaque" backcolor="#FFFFFF" vTextAlign="Middle">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[Boolean.TRUE.equals($F{es_anfitrion})]]></conditionExpression>
+            <style mode="Opaque" backcolor="#FFF4D6" isBold="true"/>
+        </conditionalStyle>
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+            <style mode="Opaque" backcolor="#F2F4F8"/>
+        </conditionalStyle>
+    </style>
+
+    <!-- ===== Parámetros ===== -->
+    <parameter name="pin_sala" class="java.lang.String">
+        <defaultValueExpression><![CDATA["------"]]></defaultValueExpression>
+    </parameter>
+
+    <!-- ===== Campos (uno por participante) ===== -->
+    <field name="nombre" class="java.lang.String"/>
+    <field name="tipo" class="java.lang.String"/>              <!-- "Invitado" | "Registrado" -->
+    <field name="hora_entrada" class="java.util.Date"/>
+    <field name="es_anfitrion" class="java.lang.Boolean"/>
+
+    <!-- ===== Variables de totales ===== -->
+    <variable name="total_participantes" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{nombre}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+    <variable name="total_invitados" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA["Invitado".equalsIgnoreCase($F{tipo}) ? 1 : 0]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+    <variable name="total_registrados" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA["Registrado".equalsIgnoreCase($F{tipo}) ? 1 : 0]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <!-- ===== Título ===== -->
+    <title>
+        <band height="70">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30" forecolor="#2E3A59" uuid="a1000000-0000-0000-0000-000000000001"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[Informe de participantes de la sala]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="32" width="300" height="20" uuid="a1000000-0000-0000-0000-000000000002"/>
+                <textElement><font size="12"/></textElement>
+                <textFieldExpression><![CDATA["PIN de la sala: " + $P{pin_sala}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="300" y="32" width="255" height="20" forecolor="#666666" uuid="a1000000-0000-0000-0000-000000000003"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy 'a las' HH:mm", new java.util.Locale("es", "ES")).format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="60" width="555" height="1" forecolor="#2E3A59" uuid="a1000000-0000-0000-0000-000000000004"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== Cabecera de columnas ===== -->
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement style="estilo_cabecera" x="0" y="0" width="215" height="24" uuid="b1000000-0000-0000-0000-000000000001"/>
+                <text><![CDATA[Nombre]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="215" y="0" width="120" height="24" uuid="b1000000-0000-0000-0000-000000000002"/>
+                <text><![CDATA[Tipo]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="335" y="0" width="120" height="24" uuid="b1000000-0000-0000-0000-000000000003"/>
+                <text><![CDATA[Hora de entrada]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="estilo_cabecera" x="455" y="0" width="100" height="24" uuid="b1000000-0000-0000-0000-000000000004"/>
+                <text><![CDATA[Anfitrión]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== Detalle: una fila por participante ===== -->
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement style="estilo_fila" x="0" y="0" width="215" height="22" uuid="c1000000-0000-0000-0000-000000000001"/>
+                <box leftPadding="6"><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="215" y="0" width="120" height="22" uuid="c1000000-0000-0000-0000-000000000002"/>
+                <box><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement style="estilo_fila" x="335" y="0" width="120" height="22" uuid="c1000000-0000-0000-0000-000000000003"/>
+                <box><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{hora_entrada} == null ? "" : new java.text.SimpleDateFormat("HH:mm", new java.util.Locale("es", "ES")).format($F{hora_entrada})]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="estilo_fila" x="455" y="0" width="100" height="22" uuid="c1000000-0000-0000-0000-000000000004"/>
+                <box><bottomPen lineWidth="0.5" lineColor="#D0D4DC"/></box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[Boolean.TRUE.equals($F{es_anfitrion}) ? "Sí" : "No"]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== Pie de página ===== -->
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="355" y="0" width="160" height="20" forecolor="#888888" uuid="d1000000-0000-0000-0000-000000000001"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="515" y="0" width="40" height="20" forecolor="#888888" uuid="d1000000-0000-0000-0000-000000000002"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <!-- ===== Resumen: totales, aviso y gráfico ===== -->
+    <summary>
+        <band height="310">
+            <textField>
+                <reportElement x="0" y="14" width="555" height="20" uuid="e1000000-0000-0000-0000-000000000001"/>
+                <textElement><font size="12" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total: " + $V{total_participantes} + ($V{total_participantes} == 1 ? " participante" : " participantes")]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="36" width="555" height="18" uuid="e1000000-0000-0000-0000-000000000002"/>
+                <textFieldExpression><![CDATA["Invitados: " + $V{total_invitados} + "    ·    Registrados: " + $V{total_registrados}]]></textFieldExpression>
+            </textField>
+
+            <!-- Escenario 2: solo está el anfitrión (o la sala está vacía) -->
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="62" width="555" height="26" forecolor="#8A5A00" backcolor="#FFF4D6" uuid="e1000000-0000-0000-0000-000000000003">
+                    <printWhenExpression><![CDATA[$V{total_participantes} <= 1]]></printWhenExpression>
+                </reportElement>
+                <box leftPadding="8"><pen lineWidth="0.75" lineColor="#E0B04A"/></box>
+                <textElement verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Aún no se ha unido nadie]]></text>
+            </staticText>
+
+            <!-- Gráfico circular: cada porción con su propio color -->
+            <pieChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="97" y="96" width="360" height="210" uuid="e1000000-0000-0000-0000-000000000004">
+                        <printWhenExpression><![CDATA[$V{total_participantes} > 0]]></printWhenExpression>
+                    </reportElement>
+                    <chartTitle color="#2E3A59">
+                        <font size="12" isBold="true"/>
+                        <titleExpression><![CDATA["Reparto de participantes: Invitados / Registrados"]]></titleExpression>
+                    </chartTitle>
+                    <chartSubtitle/>
+                    <chartLegend position="Bottom"/>
+                </chart>
+                <pieDataset>
+                    <pieSeries>
+                        <keyExpression><![CDATA["Invitados"]]></keyExpression>
+                        <valueExpression><![CDATA[$V{total_invitados}]]></valueExpression>
+                        <labelExpression><![CDATA["Invitados: " + $V{total_invitados}]]></labelExpression>
+                    </pieSeries>
+                    <pieSeries>
+                        <keyExpression><![CDATA["Registrados"]]></keyExpression>
+                        <valueExpression><![CDATA[$V{total_registrados}]]></valueExpression>
+                        <labelExpression><![CDATA["Registrados: " + $V{total_registrados}]]></labelExpression>
+                    </pieSeries>
+                </pieDataset>
+                <piePlot isShowLabels="true" isCircular="true" labelFormat="{0}: {1} ({2})" legendLabelFormat="{0}">
+                    <plot>
+                        <!-- Un color distinto para cada porción (en orden) -->
+                        <seriesColor seriesOrder="0" color="#E67E22"/> <!-- naranja -->
+                        <seriesColor seriesOrder="1" color="#2980B9"/> <!-- azul -->
+                        <seriesColor seriesOrder="2" color="#27AE60"/> <!-- verde -->
+                        <seriesColor seriesOrder="3" color="#C0392B"/> <!-- rojo -->
+                        <seriesColor seriesOrder="4" color="#8E44AD"/> <!-- morado -->
+                        <seriesColor seriesOrder="5" color="#F1C40F"/> <!-- amarillo -->
+                        <seriesColor seriesOrder="6" color="#16A085"/> <!-- turquesa -->
+                        <seriesColor seriesOrder="7" color="#7F8C8D"/> <!-- gris -->
+                    </plot>
+                    <itemLabel color="#000000" backgroundColor="#FFFFFF"/>
+                </piePlot>
+            </pieChart>
+        </band>
+    </summary>
+</jasperReport>
